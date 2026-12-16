@@ -98,7 +98,7 @@ nothing else.
 ## Documentation
 
 The documentation site is live at
-**[jwcarman.github.io/accent](https://jwcarman.github.io/accent/)**, built
+**[jwcarman.org/accent](https://jwcarman.org/accent/)**, built
 from `main`. The page set below is part of this branch and publishes once it
 merges; until then, read it directly from the repository:
 

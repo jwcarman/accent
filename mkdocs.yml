@@ -16,7 +16,7 @@
 
 site_name: accent
 site_description: Which database is this JDBC connection actually talking to?
-site_url: https://jwcarman.github.io/accent/
+site_url: https://jwcarman.org/accent/
 repo_url: https://github.com/jwcarman/accent
 repo_name: jwcarman/accent
 edit_uri: edit/main/docs/
