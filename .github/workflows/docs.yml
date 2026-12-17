@@ -18,57 +18,48 @@ name: Docs
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
     paths:
       - 'docs/**'
       - '!docs/superpowers/**'
       - 'mkdocs.yml'
       - '.github/workflows/docs.yml'
+  # A pull request only checks that the site still builds with --strict; it never deploys.
   pull_request:
     paths:
       - 'docs/**'
       - '!docs/superpowers/**'
       - 'mkdocs.yml'
       - '.github/workflows/docs.yml'
+  # api-docs.yml dispatches this after it updates the api-docs branch.
   workflow_dispatch:
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
+permissions:
+  contents: read
 
 jobs:
-  build:
+  # The shared docs workflow builds from main and deploys, so a pull request gets this local
+  # build-only check instead.
+  check:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.13'
       - name: Install MkDocs Material
-        run: pip install --only-binary ':all:' mkdocs-material==9.7.7
+        run: pip install --require-hashes --only-binary ':all:' -r docs/requirements.txt
       - name: Build site
         run: mkdocs build --strict
-      # Pull requests only validate the build (--strict already fails the job on a broken build);
-      # the Pages artifact is neither needed nor deployable from a PR context, so skip uploading it.
-      - if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
 
-  deploy:
-    # Only main pushes (and manual dispatch) deploy. A pull_request run stops after `build`,
-    # giving PR-time signal on a strict mkdocs failure without ever touching Pages.
+  docs:
     if: github.event_name != 'pull_request'
-    needs: build
-    runs-on: ubuntu-latest
+    uses: jwcarman/.github/.github/workflows/docs.yml@a9a1bd21bd1a99698c7a2ff17c30d68a10c25dc3 # 1.1.0
     permissions:
+      contents: read
       pages: write
       id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4

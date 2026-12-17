@@ -63,14 +63,13 @@ class PlatformTest {
   @Test
   void everyArmDelegatesItsAccessorsToItsVersion() {
     assertThat(allArms())
-        .allSatisfy(
-            platform -> {
-              assertThat(platform.productName()).isEqualTo("PostgreSQL");
-              assertThat(platform.productVersion()).isEqualTo("17.10");
-              assertThat(platform.majorVersion()).isEqualTo(17);
-              assertThat(platform.minorVersion()).isEqualTo(10);
-              assertThat(platform.version()).isEqualTo(VERSION);
-            });
+        .allSatisfy(platform -> {
+          assertThat(platform.productName()).isEqualTo("PostgreSQL");
+          assertThat(platform.productVersion()).isEqualTo("17.10");
+          assertThat(platform.majorVersion()).isEqualTo(17);
+          assertThat(platform.minorVersion()).isEqualTo(10);
+          assertThat(platform.version()).isEqualTo(VERSION);
+        });
   }
 
   @Test
@@ -88,15 +87,14 @@ class PlatformTest {
     assertThat(new Oracle(VERSION).supportsSkipLocked()).isTrue();
 
     assertThat(allArms())
-        .filteredOn(
-            platform ->
-                !(platform instanceof PostgreSQL)
-                    && !(platform instanceof MySQL)
-                    && !(platform instanceof MariaDB)
-                    && !(platform instanceof CockroachDB)
-                    && !(platform instanceof YugabyteDB)
-                    && !(platform instanceof H2)
-                    && !(platform instanceof Oracle))
+        .filteredOn(platform ->
+            !(platform instanceof PostgreSQL)
+                && !(platform instanceof MySQL)
+                && !(platform instanceof MariaDB)
+                && !(platform instanceof CockroachDB)
+                && !(platform instanceof YugabyteDB)
+                && !(platform instanceof H2)
+                && !(platform instanceof Oracle))
         .allSatisfy(platform -> assertThat(platform.supportsSkipLocked()).isFalse());
   }
 
