@@ -68,6 +68,34 @@ markdown_extensions:
   - pymdownx.inlinehilite
   - pymdownx.superfences
 
+# Declaring plugins replaces MkDocs' default list, so search is named here too.
+plugins:
+  - search
+  # https://llmstxt.org: an index of the docs for coding agents at /llms.txt, every page in
+  # one file at /llms-full.txt, and a Markdown copy of each page beside its HTML.
+  - llmstxt:
+      full_output: llms-full.txt
+      markdown_description: |
+        accent is a Java 25 library with no runtime dependencies that identifies the database behind
+        a JDBC DataSource, Connection or DatabaseMetaData: Accent.of(...) returns a sealed Platform
+        with thirteen arms that sees through impostors (CockroachDB and YugabyteDB reporting
+        PostgreSQL, MariaDB through mysql-connector-j reporting MySQL), plus one contention-tested
+        capability, supportsSkipLocked(). Maven coordinates: `org.jwcarman.accent:accent`. accent
+        is pre-1.0. The changelog says what each version has:
+        https://github.com/jwcarman/accent/blob/main/CHANGELOG.md.
+      sections:
+        Start here:
+          - index.md: what accent is and the impostors it sees through
+          - getting-started.md: the dependency, the three Accent.of entry points, reading the result, Unknown and AccentException
+        Reference:
+          - platforms.md: every Platform arm, the impersonation warning for CockroachDB and YugabyteDB, engine(), detection order
+          - capabilities.md: what supportsSkipLocked() verifies, measured results and version floors
+          - unknown.md: why Unknown exists and how to supply a fallback with Accent.builder()
+          - design.md: why a sealed interface, why SELECT version(), the MatchException cost of a new arm
+          - observed-strings.md: the product names and versions each driver and server reports
+        Optional:
+          - contributing.md: adding a platform, the integration-test matrix, mutation testing
+
 # The shared jwcarman docs theme, kept byte-identical to jwcarman/.github's docs/jwcarman.css
 extra_css:
   - stylesheets/jwcarman.css

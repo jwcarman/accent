@@ -1,0 +1,46 @@
+# accent
+
+> accent is a Java 25 library that answers one question about a JDBC connection: which database is it really talking to? `Accent.of(dataSource | connection | metaData)` returns a sealed `Platform` that sees through impostors (CockroachDB and YugabyteDB reporting `PostgreSQL`, MariaDB behind `mysql-connector-j` reporting `MySQL`), plus one contention-tested capability, `supportsSkipLocked()`.
+
+Maven coordinates: `org.jwcarman.accent:accent` (a single jar with no runtime dependencies, only
+JDBC). Pre-1.0: new `Platform` arms and API changes may still come in a minor release. The rules an
+agent needs:
+
+- Everything is in the package `org.jwcarman.accent`: `Accent` (the entry point), `Platform` (the
+  sealed result, with its arms and the `Platform.Version` and `Platform.EngineVersion` records) and
+  `AccentException`.
+- `Accent.of(DataSource)` opens a connection and closes it; `Accent.of(Connection)` leaves the
+  connection open; `Accent.of(DatabaseMetaData)` is the seam to unit test against with a mocked
+  `DatabaseMetaData`. Only the PostgreSQL family costs a `SELECT version()` round trip.
+- `Platform` has thirteen record arms: `PostgreSQL`, `CockroachDB`, `YugabyteDB`, `MySQL`,
+  `MariaDB`, `Oracle`, `SqlServer`, `Db2`, `H2`, `HSQLDB`, `SQLite`, `Derby` and `Unknown`. A
+  `switch` over it is exhaustive without a `default`, but a new arm in a later release throws
+  `MatchException` from already-compiled switches: add a `default` unless the accent version is
+  pinned.
+- If the question is only "can I use `FOR UPDATE SKIP LOCKED`?", call
+  `platform.supportsSkipLocked()` instead of switching. It is version-aware and `false` is always
+  safe (fall back to plain `FOR UPDATE`); `SqlServer` and `Db2` answer `false` on purpose.
+- On `CockroachDB` and `YugabyteDB`, `version()`, `productVersion()` and `majorVersion()` describe
+  the PostgreSQL release the engine emulates, never the engine's own release: compare against
+  `engine().major()`, `engine().minor()` or `engine().raw()` instead.
+- An unrecognised database returns `Platform.Unknown`, never an exception; to identify it yourself
+  use `Accent.builder().fallback(version -> ... or null).of(dataSource)`, which is consulted only
+  for `Unknown`. A database that cannot be reached or read throws the unchecked `AccentException`,
+  never `Unknown`.
+
+## Setup
+
+- [Getting Started](https://jwcarman.org/accent/getting-started/index.md): the dependency, the three `Accent.of` entry points, reading the result, `Unknown` and `AccentException`
+
+## Reference
+
+- [Platforms](https://jwcarman.org/accent/platforms/index.md): every arm, the impersonation warning for CockroachDB and YugabyteDB, `engine()`, detection order
+- [Capabilities](https://jwcarman.org/accent/capabilities/index.md): what `supportsSkipLocked()` verifies, the measured results and the version floors
+- [Unknown](https://jwcarman.org/accent/unknown/index.md): why `Unknown` exists and how to supply a fallback
+- [Design](https://jwcarman.org/accent/design/index.md): why a sealed interface, why `SELECT version()`, the `MatchException` cost of a new arm
+- [Observed Strings](https://jwcarman.org/accent/observed-strings/index.md): the product names and versions each driver and server actually reports
+
+## Optional
+
+- [Contributing](https://jwcarman.org/accent/contributing/index.md): adding a platform, the integration-test matrix, mutation testing
+- [Changelog](https://github.com/jwcarman/accent/blob/main/CHANGELOG.md)
