@@ -1,0 +1,1209 @@
+classPath:
+- {name: org.jwcarman.accent.Accent, hash: 3464691611, hierarchicalHash: ce82ff9b}
+- {name: org.jwcarman.accent.Accent$Builder, hash: 2436510932, hierarchicalHash: 15fbd346f}
+- {name: org.jwcarman.accent.AccentException, hash: 4225006476, hierarchicalHash: fbd47b8c}
+- {name: org.jwcarman.accent.AccentExceptionTest, hash: 3923874038, hierarchicalHash: e9e190f6}
+- {name: org.jwcarman.accent.AccentFallbackTest, hash: 3618520520, hierarchicalHash: d7ae3dc8}
+- {name: org.jwcarman.accent.AccentTest, hash: 3546002092, hierarchicalHash: d35bb2ac}
+- {name: org.jwcarman.accent.Detector, hash: 610918158, hierarchicalHash: 2469df0e}
+- {name: org.jwcarman.accent.DetectorTest, hash: 2069055207, hierarchicalHash: 7b5346e7}
+- {name: org.jwcarman.accent.DetectorTest$MySqlFamily, hash: 823529895, hierarchicalHash: ac69588e}
+- {name: org.jwcarman.accent.DetectorTest$OtherEngines, hash: 1572732877, hierarchicalHash: d91146b4}
+- {name: org.jwcarman.accent.DetectorTest$PostgresFamily, hash: 3426248217, hierarchicalHash: 1478bad00}
+- {name: org.jwcarman.accent.DetectorTest$UnrecognisedDatabases, hash: 620780157, hierarchicalHash: a053a164}
+- {name: org.jwcarman.accent.DetectorTest$VersionQueryDispatch, hash: 3095756018, hierarchicalHash: 133d8c3d9}
+- {name: org.jwcarman.accent.Fingerprint, hash: 1516114342, hierarchicalHash: 5a5e11a6}
+- {name: org.jwcarman.accent.ObservedStrings, hash: 3441094310, hierarchicalHash: cd1aeea6}
+- {name: org.jwcarman.accent.Platform, hash: 184589723, hierarchicalHash: b009d9b}
+- {name: org.jwcarman.accent.Platform$CockroachDB, hash: 1337533016, hierarchicalHash: 5ab9bff3}
+- {name: org.jwcarman.accent.Platform$Db2, hash: 604601750, hierarchicalHash: 2f0a1b31}
+- {name: org.jwcarman.accent.Platform$Derby, hash: 1799587152, hierarchicalHash: 764422eb}
+- {name: org.jwcarman.accent.Platform$EngineVersion, hash: 587246258, hierarchicalHash: 2e01484d}
+- {name: org.jwcarman.accent.Platform$H2, hash: 1881452996, hierarchicalHash: 7b254f5f}
+- {name: org.jwcarman.accent.Platform$HSQLDB, hash: 120226737, hierarchicalHash: 122b214c}
+- {name: org.jwcarman.accent.Platform$MariaDB, hash: 1289536396, hierarchicalHash: 57dd6127}
+- {name: org.jwcarman.accent.Platform$MySQL, hash: 591703025, hierarchicalHash: 2e45498c}
+- {name: org.jwcarman.accent.Platform$Oracle, hash: 3623399519, hierarchicalHash: e2f94dfa}
+- {name: org.jwcarman.accent.Platform$PostgreSQL, hash: 1504692205, hierarchicalHash: 64b06588}
+- {name: org.jwcarman.accent.Platform$SQLite, hash: 4062021270, hierarchicalHash: fd1e2431}
+- {name: org.jwcarman.accent.Platform$SqlServer, hash: 2276889237, hierarchicalHash: 92b73030}
+- {name: org.jwcarman.accent.Platform$Unknown, hash: 1869450120, hierarchicalHash: 7a6e2923}
+- {name: org.jwcarman.accent.Platform$Version, hash: 2729954248, hierarchicalHash: adb86963}
+- {name: org.jwcarman.accent.Platform$YugabyteDB, hash: 4117438951, hierarchicalHash: 1006bbf82}
+- {name: org.jwcarman.accent.PlatformTest, hash: 2715925798, hierarchicalHash: a1e1bd26}
+- {name: org.jwcarman.accent.VersionTest, hash: 3749266323, hierarchicalHash: df794393}
+- {name: org.jwcarman.accent.embedded.EmbeddedEngineTest, hash: 692185343, hierarchicalHash: 2941e8ff}
+files:
+- name: Accent.java
+  classes:
+  - name: org.jwcarman.accent.Accent
+    mutants:
+    - line: 62
+      method: of
+      methodDesc: (Ljavax/sql/DataSource;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.accent.AccentTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.AccentTest]/[method:opensAndClosesAConnectionFromADataSource()]
+      killingTestClass: org.jwcarman.accent.AccentTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest]
+    - line: 75
+      method: of
+      methodDesc: (Ljava/sql/Connection;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.accent.AccentTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.AccentTest]/[method:readsMetadataFromAConnection()]
+      killingTestClass: org.jwcarman.accent.AccentTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 89
+      method: of
+      methodDesc: (Ljava/sql/DatabaseMetaData;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.accent.AccentTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.AccentTest]/[method:anEmptyVersionQueryResultYieldsUnknownRatherThanAGuess()]
+      killingTestClass: org.jwcarman.accent.AccentTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest]
+    - line: 96
+      method: builder
+      methodDesc: ()Lorg/jwcarman/accent/Accent$Builder;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.accent.AccentTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.AccentTest]/[method:raisesAccentExceptionWhenTheConnectionCannotReadItsOwnMetadata()]
+      killingTestClass: org.jwcarman.accent.AccentTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.embedded.EmbeddedEngineTest]
+  - name: org.jwcarman.accent.Accent$Builder
+    mutants:
+    - line: 124
+      method: fallback
+      methodDesc: (Ljava/util/function/Function;)Lorg/jwcarman/accent/Accent$Builder;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.accent.AccentFallbackTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.AccentFallbackTest]/[method:ignoresTheFallbackWhenDetectionSucceeds()]
+      killingTestClass: org.jwcarman.accent.AccentFallbackTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest]
+    - line: 145
+      method: of
+      methodDesc: (Ljavax/sql/DataSource;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [31]
+      status: KILLED
+      killingTest: org.jwcarman.accent.AccentTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.AccentTest]/[method:opensAndClosesAConnectionFromADataSource()]
+      killingTestClass: org.jwcarman.accent.AccentTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest]
+    - line: 146
+      method: of
+      methodDesc: (Ljavax/sql/DataSource;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [36]
+      status: KILLED
+      killingTest: org.jwcarman.accent.AccentTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.AccentTest]/[method:opensAndClosesAConnectionFromADataSource()]
+      killingTestClass: org.jwcarman.accent.AccentTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest]
+    - line: 149
+      method: of
+      methodDesc: (Ljavax/sql/DataSource;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [44]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.accent.AccentTest]
+    - line: 151
+      method: of
+      methodDesc: (Ljavax/sql/DataSource;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [56]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.accent.AccentTest]
+    - line: 159
+      method: closeAfterDetection
+      methodDesc: (Ljava/sql/Connection;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.accent.AccentTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.AccentTest]/[method:opensAndClosesAConnectionFromADataSource()]
+      killingTestClass: org.jwcarman.accent.AccentTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest]
+    - line: 176
+      method: of
+      methodDesc: (Ljava/sql/Connection;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.accent.embedded.EmbeddedEngineTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.embedded.EmbeddedEngineTest]/[method:detectsSqlite()]
+      killingTestClass: org.jwcarman.accent.embedded.EmbeddedEngineTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 195
+      method: of
+      methodDesc: (Ljava/sql/DatabaseMetaData;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.accent.AccentFallbackTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.AccentFallbackTest]/[method:consultsTheFallbackWhenDetectionFails()]
+      killingTestClass: org.jwcarman.accent.AccentFallbackTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 195
+      method: of
+      methodDesc: (Ljava/sql/DatabaseMetaData;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.accent.AccentFallbackTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.AccentFallbackTest]/[method:ignoresTheFallbackWhenDetectionSucceeds()]
+      killingTestClass: org.jwcarman.accent.AccentFallbackTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest]
+    - line: 196
+      method: of
+      methodDesc: (Ljava/sql/DatabaseMetaData;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.accent.AccentFallbackTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.AccentFallbackTest]/[method:ignoresTheFallbackWhenDetectionSucceeds()]
+      killingTestClass: org.jwcarman.accent.AccentFallbackTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 199
+      method: of
+      methodDesc: (Ljava/sql/DatabaseMetaData;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [33]
+      status: KILLED
+      killingTest: org.jwcarman.accent.AccentFallbackTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.AccentFallbackTest]/[method:stillReturnsUnknownIfTheFallbackDeclines()]
+      killingTestClass: org.jwcarman.accent.AccentFallbackTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest]
+    - line: 199
+      method: of
+      methodDesc: (Ljava/sql/DatabaseMetaData;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [33]
+      status: KILLED
+      killingTest: org.jwcarman.accent.AccentFallbackTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.AccentFallbackTest]/[method:consultsTheFallbackWhenDetectionFails()]
+      killingTestClass: org.jwcarman.accent.AccentFallbackTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest]
+    - line: 199
+      method: of
+      methodDesc: (Ljava/sql/DatabaseMetaData;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [41]
+      status: KILLED
+      killingTest: org.jwcarman.accent.AccentFallbackTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.AccentFallbackTest]/[method:stillReturnsUnknownIfTheFallbackDeclines()]
+      killingTestClass: org.jwcarman.accent.AccentFallbackTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest]
+    - line: 206
+      method: fingerprint
+      methodDesc: (Ljava/sql/DatabaseMetaData;)Lorg/jwcarman/accent/Fingerprint;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.accent.AccentTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.AccentTest]/[method:identifiesPostgresProper()]
+      killingTestClass: org.jwcarman.accent.AccentTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 206
+      method: fingerprint
+      methodDesc: (Ljava/sql/DatabaseMetaData;)Lorg/jwcarman/accent/Fingerprint;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.accent.AccentFallbackTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.AccentFallbackTest]/[method:ignoresTheFallbackWhenDetectionSucceeds()]
+      killingTestClass: org.jwcarman.accent.AccentFallbackTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 207
+      method: fingerprint
+      methodDesc: (Ljava/sql/DatabaseMetaData;)Lorg/jwcarman/accent/Fingerprint;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [42]
+      status: KILLED
+      killingTest: org.jwcarman.accent.AccentFallbackTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.AccentFallbackTest]/[method:ignoresTheFallbackWhenDetectionSucceeds()]
+      killingTestClass: org.jwcarman.accent.AccentFallbackTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 221
+      method: queryVersion
+      methodDesc: (Ljava/sql/Connection;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.accent.AccentTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.AccentTest]/[method:identifiesPostgresProper()]
+      killingTestClass: org.jwcarman.accent.AccentTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest]
+    - line: 221
+      method: queryVersion
+      methodDesc: (Ljava/sql/Connection;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [16]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.accent.AccentTest]
+    - line: 221
+      method: queryVersion
+      methodDesc: (Ljava/sql/Connection;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [43]
+      status: KILLED
+      killingTest: org.jwcarman.accent.AccentTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.AccentTest]/[method:identifiesPostgresProper()]
+      killingTestClass: org.jwcarman.accent.AccentTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest]
+- name: Detector.java
+  classes:
+  - name: org.jwcarman.accent.Detector
+    mutants:
+    - line: 76
+      method: needsVersionQuery
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:VersionQueryDispatch]/[method:onlyThePostgresFamilyNeedsAQuery()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 76
+      method: needsVersionQuery
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:VersionQueryDispatch]/[method:onlyThePostgresFamilyNeedsAQuery()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 89
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:PostgresFamily]/[method:detectsCockroachWhoseMetadataIsIndistinguishableFromPostgres()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 89
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsSqlServer()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 90
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [23]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:PostgresFamily]/[method:refusesToGuessWhenTheQueryIsMissing()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest, org.jwcarman.accent.DetectorTest]
+    - line: 92
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [30]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:MySqlFamily]/[method:detectsMySql()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 92
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [30]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsSqlServer()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 93
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [35]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:MySqlFamily]/[method:detectsMariaDbImpersonatingMySql()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest]
+    - line: 93
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [35]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:MySqlFamily]/[method:detectsMySql()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest]
+    - line: 93
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [49]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:MySqlFamily]/[method:detectsMariaDbImpersonatingMySql()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest]
+    - line: 95
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [56]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:MySqlFamily]/[method:detectsMariaDbThroughItsOwnDriver()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 95
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [56]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsSqlServer()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 96
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [63]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:MySqlFamily]/[method:detectsMariaDbThroughItsOwnDriver()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest]
+    - line: 98
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [70]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsSqlServer()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 98
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [70]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsH2()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 99
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [77]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsSqlServer()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest]
+    - line: 101
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [84]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsOracleDespiteItsTwoLineVersion()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 101
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [84]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsH2()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 102
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [91]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsOracleDespiteItsTwoLineVersion()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest]
+    - line: 104
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [98]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsDb2OnOtherArchitectures()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 104
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [98]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsH2()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 105
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [105]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsDb2OnOtherArchitectures()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest]
+    - line: 107
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [112]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsH2()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 107
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [112]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsSqlite()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 108
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [119]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsH2()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest, org.jwcarman.accent.DetectorTest,
+        org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 110
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [126]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsHsqldbByItsProseProductName()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.DetectorTest,
+        org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 110
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [126]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsSqlite()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.DetectorTest,
+        org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 111
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [133]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsHsqldbByItsProseProductName()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 113
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [140]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsSqlite()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.DetectorTest,
+        org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 113
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [140]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsDerby()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.DetectorTest,
+        org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 114
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [147]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsSqlite()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 116
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [154]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsDerby()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.DetectorTest,
+        org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 116
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [154]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:UnrecognisedDatabases]/[method:fallToUnknownCarryingTheRawStrings()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.DetectorTest,
+        org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 117
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [161]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:OtherEngines]/[method:detectsDerby()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 119
+      method: detect
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [169]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:UnrecognisedDatabases]/[method:fallToUnknownCarryingTheRawStrings()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.DetectorTest]
+    - line: 136
+      method: postgresFamily
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;Lorg/jwcarman/accent/Platform$Version;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:PostgresFamily]/[method:refusesToGuessWhenTheQueryIsMissing()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest, org.jwcarman.accent.DetectorTest]
+    - line: 136
+      method: postgresFamily
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;Lorg/jwcarman/accent/Platform$Version;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:PostgresFamily]/[method:detectsCockroachWhoseMetadataIsIndistinguishableFromPostgres()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest, org.jwcarman.accent.DetectorTest]
+    - line: 137
+      method: postgresFamily
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;Lorg/jwcarman/accent/Platform$Version;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [22]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:PostgresFamily]/[method:refusesToGuessWhenTheQueryIsMissing()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest, org.jwcarman.accent.DetectorTest]
+    - line: 139
+      method: postgresFamily
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;Lorg/jwcarman/accent/Platform$Version;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [29]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:PostgresFamily]/[method:detectsCockroachWhoseMetadataIsIndistinguishableFromPostgres()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest, org.jwcarman.accent.DetectorTest]
+    - line: 139
+      method: postgresFamily
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;Lorg/jwcarman/accent/Platform$Version;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [29]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:PostgresFamily]/[method:detectsPostgresProper()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest, org.jwcarman.accent.DetectorTest]
+    - line: 140
+      method: postgresFamily
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;Lorg/jwcarman/accent/Platform$Version;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [39]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:PostgresFamily]/[method:detectsCockroachWhoseMetadataIsIndistinguishableFromPostgres()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest, org.jwcarman.accent.DetectorTest]
+    - line: 142
+      method: postgresFamily
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;Lorg/jwcarman/accent/Platform$Version;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [46]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:PostgresFamily]/[method:anUnparseableYugabyteVersionQueryYieldsZeroMajorAndMinor()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest, org.jwcarman.accent.DetectorTest]
+    - line: 142
+      method: postgresFamily
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;Lorg/jwcarman/accent/Platform$Version;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [46]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:PostgresFamily]/[method:detectsPostgresProper()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest, org.jwcarman.accent.DetectorTest]
+    - line: 143
+      method: postgresFamily
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;Lorg/jwcarman/accent/Platform$Version;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [56]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:PostgresFamily]/[method:anUnparseableYugabyteVersionQueryYieldsZeroMajorAndMinor()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest]
+    - line: 145
+      method: postgresFamily
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;Lorg/jwcarman/accent/Platform$Version;)Lorg/jwcarman/accent/Platform;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [64]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:PostgresFamily]/[method:detectsPostgresProper()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest, org.jwcarman.accent.DetectorTest]
+    - line: 161
+      method: parseEngineVersion
+      methodDesc: (Ljava/lang/String;Ljava/util/regex/Pattern;)Lorg/jwcarman/accent/Platform$EngineVersion;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:PostgresFamily]/[method:parsesCockroachsOwnVersionOutOfTheVersionQuery()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest, org.jwcarman.accent.DetectorTest]
+    - line: 161
+      method: parseEngineVersion
+      methodDesc: (Ljava/lang/String;Ljava/util/regex/Pattern;)Lorg/jwcarman/accent/Platform$EngineVersion;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:PostgresFamily]/[method:anUnparseableYugabyteVersionQueryYieldsZeroMajorAndMinor()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest, org.jwcarman.accent.DetectorTest]
+    - line: 162
+      method: parseEngineVersion
+      methodDesc: (Ljava/lang/String;Ljava/util/regex/Pattern;)Lorg/jwcarman/accent/Platform$EngineVersion;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [30]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:PostgresFamily]/[method:parsesCockroachsOwnVersionOutOfTheVersionQuery()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest, org.jwcarman.accent.DetectorTest]
+    - line: 165
+      method: parseEngineVersion
+      methodDesc: (Ljava/lang/String;Ljava/util/regex/Pattern;)Lorg/jwcarman/accent/Platform$EngineVersion;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [40]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:PostgresFamily]/[method:anUnparseableYugabyteVersionQueryYieldsZeroMajorAndMinor()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest]
+    - line: 173
+      method: isMariaDb
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:MySqlFamily]/[method:detectsMariaDbImpersonatingMySql()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest]
+    - line: 173
+      method: isMariaDb
+      methodDesc: (Lorg/jwcarman/accent/Fingerprint;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:MySqlFamily]/[method:detectsMySql()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest]
+    - line: 177
+      method: normalise
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:PostgresFamily]/[method:refusesToGuessWhenTheQueryIsMissing()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 177
+      method: normalise
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:VersionQueryDispatch]/[method:onlyThePostgresFamilyNeedsAQuery()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 177
+      method: normalise
+      methodDesc: (Ljava/lang/String;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[nested-class:VersionQueryDispatch]/[method:onlyThePostgresFamilyNeedsAQuery()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+- name: Fingerprint.java
+  classes:
+  - name: org.jwcarman.accent.Fingerprint
+    mutants:
+    - line: 51
+      method: toVersion
+      methodDesc: ()Lorg/jwcarman/accent/Platform$Version;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.accent.DetectorTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.DetectorTest]/[method:carriesTheReportedVersionOntoEveryArm()]
+      killingTestClass: org.jwcarman.accent.DetectorTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.AccentTest,
+        org.jwcarman.accent.DetectorTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+- name: Platform.java
+  classes:
+  - name: org.jwcarman.accent.Platform
+    mutants:
+    - line: 30
+      method: productName
+      methodDesc: ()Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:everyArmDelegatesItsAccessorsToItsVersion()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.AccentFallbackTest, org.jwcarman.accent.DetectorTest,
+        org.jwcarman.accent.PlatformTest, org.jwcarman.accent.embedded.EmbeddedEngineTest]
+    - line: 37
+      method: productVersion
+      methodDesc: ()Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:everyArmDelegatesItsAccessorsToItsVersion()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest, org.jwcarman.accent.PlatformTest]
+    - line: 44
+      method: majorVersion
+      methodDesc: ()I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:oracleAtElevenClaimsSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest, org.jwcarman.accent.DetectorTest,
+        org.jwcarman.accent.PlatformTest]
+    - line: 51
+      method: minorVersion
+      methodDesc: ()I
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:h2AtTwoPointTwoClaimsSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.AccentTest, org.jwcarman.accent.DetectorTest,
+        org.jwcarman.accent.PlatformTest]
+    - line: 70
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [4]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:onlyArmsProvenByContentionClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+  - name: org.jwcarman.accent.Platform$CockroachDB
+    mutants:
+    - line: 128
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:cockroachBelowTwentyTwoDotTwoDoesNotClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest, org.jwcarman.accent.PlatformTest]
+    - line: 128
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:onlyArmsProvenByContentionClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest, org.jwcarman.accent.PlatformTest]
+    - line: 128
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [30]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:cockroachWithUnparseableEngineVersionDoesNotClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest, org.jwcarman.accent.PlatformTest]
+    - line: 129
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:cockroachAtTwentyTwoDotTwoClaimsSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest, org.jwcarman.accent.PlatformTest]
+    - line: 129
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [14]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest, org.jwcarman.accent.PlatformTest]
+    - line: 129
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:cockroachAtTwentyTwoDotTwoClaimsSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest, org.jwcarman.accent.PlatformTest]
+    - line: 129
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:cockroachBelowTwentyTwoDotTwoDoesNotClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest, org.jwcarman.accent.PlatformTest]
+  - name: org.jwcarman.accent.Platform$H2
+    mutants:
+    - line: 303
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:h2BelowTwoPointTwoDoesNotClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 303
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:onlyArmsProvenByContentionClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 303
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:h2BelowTwoPointTwoDoesNotClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 304
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:h2AtTwoPointTwoClaimsSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 304
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [12]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 304
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:h2AtTwoPointTwoClaimsSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 304
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:h2BelowTwoPointTwoDoesNotClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+  - name: org.jwcarman.accent.Platform$MariaDB
+    mutants:
+    - line: 214
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:mariadbBelowTenPointSixDoesNotClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 214
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:onlyArmsProvenByContentionClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 214
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:mariadbWithMajorBelowTheFloorDoesNotClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 215
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:mariadbAtTenPointSixClaimsSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 215
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [12]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 215
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:mariadbAtTenPointSixClaimsSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 215
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:mariadbBelowTenPointSixDoesNotClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+  - name: org.jwcarman.accent.Platform$MySQL
+    mutants:
+    - line: 190
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:mysqlAtEightClaimsSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 190
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:mysqlBelowEightDoesNotClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 190
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:mysqlBelowEightDoesNotClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+  - name: org.jwcarman.accent.Platform$Oracle
+    mutants:
+    - line: 262
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:oracleAtElevenClaimsSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 262
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:oracleBelowElevenDoesNotClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 262
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:oracleBelowElevenDoesNotClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+  - name: org.jwcarman.accent.Platform$PostgreSQL
+    mutants:
+    - line: 88
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:postgresBelowNinePointFiveDoesNotClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 88
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:onlyArmsProvenByContentionClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 88
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:postgresWithMajorBelowTheFloorDoesNotClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 89
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:postgresAtNinePointFiveClaimsSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 89
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [12]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 89
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:postgresAtNinePointFiveClaimsSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+    - line: 89
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:postgresBelowNinePointFiveDoesNotClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.PlatformTest]
+  - name: org.jwcarman.accent.Platform$YugabyteDB
+    mutants:
+    - line: 169
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:yugabyteBelowTwoDotSixteenDoesNotClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest, org.jwcarman.accent.PlatformTest]
+    - line: 169
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:onlyArmsProvenByContentionClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest, org.jwcarman.accent.PlatformTest]
+    - line: 169
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [30]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:yugabyteWithUnparseableEngineVersionDoesNotClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest, org.jwcarman.accent.PlatformTest]
+    - line: 170
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [14]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:yugabyteAtTwoDotSixteenClaimsSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest, org.jwcarman.accent.PlatformTest]
+    - line: 170
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [14]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest, org.jwcarman.accent.PlatformTest]
+    - line: 170
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:yugabyteAtTwoDotSixteenClaimsSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest, org.jwcarman.accent.PlatformTest]
+    - line: 170
+      method: supportsSkipLocked
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+      indexes: [19]
+      status: KILLED
+      killingTest: org.jwcarman.accent.PlatformTest.[engine:junit-jupiter]/[class:org.jwcarman.accent.PlatformTest]/[method:yugabyteBelowTwoDotSixteenDoesNotClaimSkipLocked()]
+      killingTestClass: org.jwcarman.accent.PlatformTest
+      coveringTestClasses: [org.jwcarman.accent.DetectorTest, org.jwcarman.accent.PlatformTest]
