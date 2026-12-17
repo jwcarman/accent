@@ -1,0 +1,21 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/jwcarman/accent",
+  "projectTitle": "accent (which database a JDBC connection is really talking to)",
+  "description": "accent (org.jwcarman.accent) is a Java 25 library with no runtime dependencies that identifies the database behind a JDBC DataSource, Connection or DatabaseMetaData. It returns a sealed Platform with thirteen arms, seeing through engines that report themselves as something else (CockroachDB and YugabyteDB as PostgreSQL, MariaDB through mysql-connector-j as MySQL), and answers one contention-tested capability question: supportsSkipLocked().",
+  "folders": [
+    "docs"
+  ],
+  "excludeFolders": [
+    "docs/stylesheets",
+    "docs/assets",
+    "docs/superpowers"
+  ],
+  "rules": [
+    "Call Accent.of(dataSource), Accent.of(connection) or Accent.of(metaData); of(DataSource) closes the connection it opens, of(Connection) leaves it open.",
+    "To decide between FOR UPDATE SKIP LOCKED and plain FOR UPDATE, call platform.supportsSkipLocked() rather than switching on the platform: it is version-aware, and false is always safe.",
+    "A switch over the sealed Platform needs no default, but a new arm in a later accent release throws MatchException from already-compiled switches: add a default unless the accent version is pinned.",
+    "On CockroachDB and YugabyteDB, version(), productVersion() and majorVersion() describe the PostgreSQL release they emulate; use engine() for the engine's own version.",
+    "An unrecognised database returns Platform.Unknown (supply Accent.builder().fallback(...) to identify it yourself); a database that cannot be reached or read throws the unchecked AccentException, never Unknown."
+  ]
+}
