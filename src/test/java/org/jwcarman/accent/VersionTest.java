@@ -39,7 +39,8 @@ class VersionTest {
     var productVersion =
         """
         Oracle AI Database 26ai Free Release 23.26.2.0.0 - Develop, Learn, and Run for Free
-        Version 23.26.2.0.0""";
+        Version 23.26.2.0.0\
+        """;
 
     var version = new Version("Oracle", productVersion, 23, 26);
 

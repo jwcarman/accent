@@ -27,20 +27,28 @@ docs_dir: docs
 # of the published site.
 exclude_docs: |
   /superpowers/
+  /requirements.*
 
 theme:
   name: material
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
+  font:
+    text: Source Sans 3
+    code: JetBrains Mono
   features:
     - navigation.tabs
     - navigation.top
@@ -59,6 +67,10 @@ markdown_extensions:
   - pymdownx.highlight
   - pymdownx.inlinehilite
   - pymdownx.superfences
+
+# The shared jwcarman docs theme, kept byte-identical to jwcarman/.github's docs/jwcarman.css
+extra_css:
+  - stylesheets/jwcarman.css
 
 nav:
   - Home: index.md

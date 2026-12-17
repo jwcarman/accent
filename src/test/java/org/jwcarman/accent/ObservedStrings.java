@@ -77,7 +77,8 @@ final class ObservedStrings {
   static final String ORACLE_VERSION =
       """
       Oracle AI Database 26ai Free Release 23.26.2.0.0 - Develop, Learn, and Run for Free
-      Version 23.26.2.0.0""";
+      Version 23.26.2.0.0\
+      """;
 
   /** The suffix is host-architecture specific; only the DB2 prefix is stable. */
   static final String DB2_NAME = "DB2/LINUXX8664";

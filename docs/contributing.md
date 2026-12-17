@@ -74,12 +74,12 @@ the hardcoded value — that's a tautology. Add or extend a contention test
 connection and asserts a second genuinely skips it, per
 [Capabilities](capabilities.md#the-methodology). Heavyweight images (licence
 gated or slow, like Oracle and Db2) go under a `*HeavyIT` variant excluded
-from the default `mvn verify` run.
+from the default `./mvnw verify` run.
 
 ### 5. Run the matrix
 
 ```
-mvn verify
+./mvnw verify
 ```
 
 runs unit tests, the embedded engines (H2, HSQLDB, SQLite, Derby), and the
@@ -87,7 +87,7 @@ container tests for PostgreSQL, CockroachDB, YugabyteDB, MySQL, MariaDB
 (through both `mariadb-java-client` and `mysql-connector-j`), and SQL Server.
 
 ```
-mvn verify -Dexcluded.test.groups=
+./mvnw verify -Dexcluded.test.groups=
 ```
 
 adds Oracle and Db2, excluded from the default run because they're slow and
@@ -98,6 +98,17 @@ takes about 15). All heavyweight containers need Docker running locally. The
 full matrix — 61 unit tests and 23 integration tests as of this writing,
 Oracle and Db2 included — runs green on every pull request; CI does not
 exclude any test group.
+
+Mutation testing runs on every pull request (only the changed lines) and on
+every push to `main`. To run it locally:
+
+```
+./mvnw test-compile org.pitest:pitest-maven:mutationCoverage
+```
+
+It uses the unit and embedded-engine tests only: PIT reruns a test class for
+every mutant it covers, and each class in the `it` package starts its own
+database container.
 
 ## Known gotchas with old Oracle images
 
@@ -153,7 +164,7 @@ changed underneath it. When that happens:
    row in `docs/observed-strings.md` together, in the same change. The
    fixture and the prose are two views of one fact — let them drift and the
    next contributor is back to guessing.
-3. Re-run `mvn verify -Dexcluded.test.groups=` to confirm the fix against the
+3. Re-run `./mvnw verify -Dexcluded.test.groups=` to confirm the fix against the
    full matrix, including the heavyweight images if the affected platform is
    Oracle or Db2.
 

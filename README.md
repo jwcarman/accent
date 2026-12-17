@@ -1,5 +1,19 @@
 # accent
 
+[![CI](https://github.com/jwcarman/accent/actions/workflows/maven.yml/badge.svg)](https://github.com/jwcarman/accent/actions/workflows/maven.yml)
+[![Maven Central](https://img.shields.io/maven-central/v/org.jwcarman.accent/accent)](https://central.sonatype.com/namespace/org.jwcarman.accent)
+[![Javadoc](https://img.shields.io/badge/javadoc-API-blue)](https://jwcarman.org/accent/api/latest/)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![Java](https://img.shields.io/badge/dynamic/xml?url=https://raw.githubusercontent.com/jwcarman/accent/main/pom.xml&query=//*[local-name()='java.release']/text()&label=Java&color=orange)](https://github.com/jwcarman/accent/blob/main/pom.xml)
+[![CodeQL](https://github.com/jwcarman/accent/actions/workflows/codeql.yml/badge.svg)](https://github.com/jwcarman/accent/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/jwcarman/accent/badge)](https://scorecard.dev/viewer/?uri=github.com/jwcarman/accent)
+
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_accent&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=jwcarman_accent)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_accent&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=jwcarman_accent)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_accent&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=jwcarman_accent)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_accent&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=jwcarman_accent)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_accent&metric=coverage)](https://sonarcloud.io/summary/new_code?id=jwcarman_accent)
+
 Which database is this JDBC connection actually talking to?
 
 > Every one of these databases speaks SQL. They differ by *accent*.
