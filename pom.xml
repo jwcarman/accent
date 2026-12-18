@@ -64,7 +64,7 @@
     <mssql.version>12.8.1.jre11</mssql.version>
     <ojdbc.version>23.6.0.24.10</ojdbc.version>
     <db2jcc.version>12.1.0.0</db2jcc.version>
-    <slf4j.version>2.0.17</slf4j.version>
+    <slf4j.version>2.0.20</slf4j.version>
 
     <sonar.organization>jwcarman</sonar.organization>
     <sonar.host.url>https://sonarcloud.io</sonar.host.url>
