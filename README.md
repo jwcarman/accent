@@ -132,6 +132,12 @@ merges; until then, read it directly from the repository:
 Also in-repo: [`SPEC.md`](SPEC.md) (why accent exists, its non-goals) and
 [`CHANGELOG.md`](CHANGELOG.md).
 
+## Acknowledgements
+
+Mutation testing runs on [PIT](https://pitest.org) with [Arcmutate](https://www.arcmutate.com),
+which reports surviving mutants on every pull request. Arcmutate provides accent's licence free
+of charge. Thank you.
+
 ## License
 
 Apache License, Version 2.0. See [`LICENSE`](LICENSE).
