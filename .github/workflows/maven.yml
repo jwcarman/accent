@@ -30,7 +30,7 @@ permissions:
 jobs:
   # The shared CI build. The job is named build, so branch protection requires "build / build".
   build:
-    uses: jwcarman/.github/.github/workflows/maven-ci.yml@a9a1bd21bd1a99698c7a2ff17c30d68a10c25dc3 # 1.1.0
+    uses: jwcarman/.github/.github/workflows/maven-ci.yml@951fc683634dbf10dd0317ae2c338589b0e627dc # 1.4.0
     permissions:
       contents: read
       # SonarQube Cloud through OIDC, no token secret
