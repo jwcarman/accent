@@ -1,6 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "url": "https://context7.com/jwcarman/accent",
+  "public_key": "pk_teuqTJ1f9Z3tSlPtgF1K9",
   "projectTitle": "accent (which database a JDBC connection is really talking to)",
   "description": "accent (org.jwcarman.accent) is a Java 25 library with no runtime dependencies that identifies the database behind a JDBC DataSource, Connection or DatabaseMetaData. It returns a sealed Platform with thirteen arms, seeing through engines that report themselves as something else (CockroachDB and YugabyteDB as PostgreSQL, MariaDB through mysql-connector-j as MySQL), and answers one contention-tested capability question: supportsSkipLocked().",
   "folders": [
